@@ -40,14 +40,14 @@ def anonymous_user():
 
 
 @pytest.fixture
-def authenticated_user(db):  # noqa: ARG001
-    return User.objects.create_user(username="testuser", password="12345")  # noqa: S106
+def authenticated_user(db):
+    return User.objects.create_user(username="testuser", password="12345")
 
 
 @pytest.fixture
-def staff_user(db):  # noqa: ARG001
+def staff_user(db):
     return User.objects.create_user(
         username="staffuser",
-        password="12345",  # noqa: S106
+        password="12345",
         is_staff=True,
     )

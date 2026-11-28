@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import json
+from typing import ClassVar
 
 from django import forms, get_version
 from django.conf import settings
@@ -45,7 +48,7 @@ class CKEditor5Widget(forms.Widget):
         )
 
     class Media:
-        css = {
+        css: ClassVar[dict[str, list[str]]] = {
             "all": [
                 "django_ckeditor_5/dist/styles.css",
             ],
@@ -53,7 +56,7 @@ class CKEditor5Widget(forms.Widget):
         custom_css = getattr(settings, "CKEDITOR_5_CUSTOM_CSS", None)
         if custom_css:
             css["all"].append(custom_css)
-        js = ["django_ckeditor_5/dist/bundle.js"]
+        js: ClassVar[list[str]] = ["django_ckeditor_5/dist/bundle.js"]
         configs = getattr(settings, "CKEDITOR_5_CONFIGS", None)
         if configs is not None:
             for config in configs:

@@ -1,7 +1,7 @@
-from PIL import Image
-from django.core.files.storage import default_storage
 from django.conf import settings
+from django.core.files.storage import default_storage
 from django.utils.module_loading import import_string
+from PIL import Image
 
 from django_ckeditor_5.exceptions import NoImageException
 

@@ -1,3 +1,5 @@
+from typing import ClassVar
+
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 from django.views.generic import CreateView, FormView, TemplateView
@@ -13,7 +15,7 @@ class ArticleListView(ListView):
 
     model = Article
     paginate_by = 100
-    extra_context = {"media": CommentForm().media}
+    extra_context: ClassVar = {"media": CommentForm().media}
 
 
 class ArticleDetailView(DetailView, FormView):
@@ -51,4 +53,4 @@ class ArticleCreateView(CreateView):
 
 class GetEditorView(TemplateView):
     template_name = "articles/dynamic_editor.html"
-    extra_context = {"form": ArticleForm()}
+    extra_context: ClassVar = {"form": ArticleForm()}

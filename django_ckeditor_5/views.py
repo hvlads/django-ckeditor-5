@@ -3,7 +3,7 @@ from django.views.decorators.http import require_POST
 
 from .exceptions import NoImageException
 from .permissions import check_upload_permission
-from .storage_utils import image_verify, handle_uploaded_file
+from .storage_utils import handle_uploaded_file, image_verify
 
 if get_version() >= "4.0":
     from django.utils.translation import gettext_lazy as _

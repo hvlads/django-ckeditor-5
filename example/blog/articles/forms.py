@@ -1,3 +1,5 @@
+from typing import ClassVar
+
 from django import forms
 
 from django_ckeditor_5.widgets import CKEditor5Widget
@@ -15,7 +17,7 @@ class CommentForm(forms.ModelForm):
     class Meta:
         model = Comment
         fields = ("author", "text")
-        widgets = {
+        widgets: ClassVar = {
             "text": CKEditor5Widget(
                 attrs={
                     "class": "django_ckeditor_5",
@@ -30,8 +32,8 @@ class CommentForm(forms.ModelForm):
 class ArticleForm(forms.ModelForm):
     class Meta:
         model = Article
-        fields = ["title", "text"]
-        widgets = {
+        fields = ("title", "text")
+        widgets: ClassVar = {
             "text": CKEditor5Widget(
                 attrs={"class": "django_ckeditor_5"},
                 config_name="comment",

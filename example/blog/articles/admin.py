@@ -1,3 +1,5 @@
+from typing import ClassVar
+
 from django.contrib import admin
 
 from .models import Article, Comment
@@ -10,7 +12,7 @@ class CommentAdminInline(admin.StackedInline):
 
 @admin.register(Article)
 class ArticleAdmin(admin.ModelAdmin):
-    inlines = [
+    inlines: ClassVar = [
         CommentAdminInline,
     ]
 
