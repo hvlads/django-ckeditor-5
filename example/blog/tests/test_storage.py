@@ -1,7 +1,7 @@
-from django.core.files.storage import FileSystemStorage, DefaultStorage
+from articles.storage import CustomStorage
+from django.core.files.storage import DefaultStorage, FileSystemStorage
 from django.test import override_settings
 
-from articles.storage import CustomStorage
 from django_ckeditor_5.storage_utils import get_django_storage
 
 

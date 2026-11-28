@@ -1,3 +1,4 @@
+import logging
 import os
 import re
 
@@ -6,8 +7,6 @@ from django.dispatch import receiver
 
 from django_ckeditor_5.fields import CKEditor5Field
 from django_ckeditor_5.storage_utils import get_django_storage
-
-import logging
 
 logger = logging.getLogger(__name__)
 
@@ -46,8 +45,8 @@ def get_safe_storage():
     """Safely returns a storage instance based on Django settings."""
     try:
         return get_django_storage()
-    except Exception as e:
-        logger.error(f"Could not initialize storage class: {e}")
+    except Exception:
+        logger.exception("Could not initialize storage class")
         return None
 
 
@@ -74,10 +73,10 @@ def cleanup_ckeditor_images_on_delete(sender, instance, **kwargs):
 
         try:
             delete_images(storage, images_to_delete)
-        except Exception as e:
-            logger.warning(f"Failed to delete images on object deletion: {e}")
-    except Exception as e:
-        logger.error(f"Error in cleanup_ckeditor_images_on_delete: {e}")
+        except Exception:
+            logger.warning("Failed to delete images on object deletion", exc_info=True)
+    except Exception:
+        logger.exception("Error in cleanup_ckeditor_images_on_delete")
 
 
 @receiver(pre_save)
@@ -110,7 +109,7 @@ def cleanup_unused_ckeditor_images_on_update(sender, instance, **kwargs):
 
             try:
                 delete_images(storage, unused_images)
-            except Exception as e:
-                logger.warning(f"Failed to delete unused images: {e}")
-    except Exception as e:
-        logger.error(f"Error in cleanup_unused_ckeditor_images_on_update: {e}")
+            except Exception:
+                logger.warning("Failed to delete unused images", exc_info=True)
+    except Exception:
+        logger.exception("Error in cleanup_unused_ckeditor_images_on_update")

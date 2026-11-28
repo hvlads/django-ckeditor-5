@@ -15,4 +15,4 @@ class CustomStorage(FileSystemStorage):
         base_url = kwargs.pop(
             "base_url", urljoin(settings.MEDIA_URL, "django_ckeditor_5/")
         )
-        super().__init__(location=location, base_url=base_url, *args, **kwargs)
+        super().__init__(*args, location=location, base_url=base_url, **kwargs)
