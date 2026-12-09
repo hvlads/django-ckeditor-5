@@ -47,7 +47,7 @@ repository = "https://github.com/hvlads/django-ckeditor-5"
 [project.optional-dependencies]
 dev = [
   'bandit[toml] == 1.8.2',
-  'black == 25.1.0',
+  'black == 26.10.1',
   'codespell == 2.4.1',
   'coverage == 7.6.10',
   'mypy == 1.15.0',
