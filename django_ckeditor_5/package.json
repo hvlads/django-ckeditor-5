@@ -54,8 +54,8 @@
   },
   "devDependencies": {
     "@ckeditor/ckeditor5-core": "^47.5.0",
-    "@ckeditor/ckeditor5-dev-translations": "^54.3.4",
-    "@ckeditor/ckeditor5-dev-utils": "^54.3.4",
+    "@ckeditor/ckeditor5-dev-translations": "^62.5.0",
+    "@ckeditor/ckeditor5-dev-utils": "^62.5.0",
     "@ckeditor/ckeditor5-theme-lark": "^47.5.0",
     "css-loader": "^7.1.4",
     "mini-css-extract-plugin": "^2.10.0",
