@@ -2,6 +2,7 @@ import html
 import re
 
 from django.db import models
+from django.utils.html import strip_tags
 
 from .widgets import CKEditor5Widget
 
@@ -33,7 +34,7 @@ class CKEditor5Field(models.Field):
         ):
             return False
         text = html.unescape(value)
-        text = re.sub(r"<[^>]+>", "", text)
+        text = strip_tags(text)
         return not text.strip()
 
     def get_prep_value(self, value):
